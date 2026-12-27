@@ -10,6 +10,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Unzip Flutter project
+        run: |
+          unzip -o huangguo-vip-app-main.zip -d project
+          find project -name pubspec.yaml
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -23,6 +28,7 @@ jobs:
 
       - name: Build APK
         run: |
+          cd project/huangguo-vip-app-main
           flutter pub get
           flutter build apk --release
 
@@ -30,4 +36,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: android-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: project/huangguo-vip-app-main/build/app/outputs/flutter-apk/app-release.apk
