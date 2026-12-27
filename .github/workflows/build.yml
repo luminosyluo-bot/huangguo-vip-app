@@ -12,7 +12,7 @@ jobs:
 
       - name: Unzip Flutter project
         run: |
-          unzip -o huangguo-vip-app-main.zip -d project
+          unzip -o huangguo-vip-app-fixed.zip -d project
           find project -name pubspec.yaml
 
       - name: Setup Java
